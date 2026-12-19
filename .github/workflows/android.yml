@@ -19,6 +19,7 @@ jobs:
       - name: Extrair projeto
         run: |
           unzip -o ChickenGunHunter-Android-Project.zip -d .
+          echo "PROJECT_DIR=." >> $GITHUB_ENV
 
       - name: Configurar Java
         uses: actions/setup-java@v4
@@ -26,11 +27,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Instalar SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Instalar Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
